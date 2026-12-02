@@ -183,20 +183,110 @@
     @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
 
-    /* JUICE MASTERS */
-    .masters {
-      position: relative; border-radius: 28px; overflow: hidden;
-      background: linear-gradient(135deg, #0f1f0c, #071006);
-      border: 1px solid var(--line); padding: 48px;
-      display: grid; grid-template-columns: 1.3fr .7fr; gap: 30px; align-items: center;
+    /* ===== ANIMATIONS ===== */
+    /* Banner: slow cinematic zoom */
+    .hero-banner { overflow: hidden; }
+    .hero-banner img { animation: kenburns 18s ease-in-out infinite alternate; transform-origin: 30% 50%; }
+    @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+    /* Money rain over the banner */
+    .bills { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+    .bill {
+      position: absolute; top: -60px; font-size: 28px; opacity: .9;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,.4));
     }
-    .masters .crown { position: relative; max-width: 260px; margin: 0 auto; }
-    .masters .crown img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--gold); box-shadow: 0 0 40px rgba(232,197,71,.35); }
-    .masters .crown span { position: absolute; top: -34px; left: 50%; transform: translateX(-50%) rotate(-8deg); font-size: 64px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
-    .masters ul { list-style: none; display: grid; gap: 10px; margin: 18px 0 26px; }
-    .masters li { color: var(--muted); font-size: 17px; }
-    .masters li b { color: var(--text); }
-    @media (max-width: 760px) { .masters { grid-template-columns: 1fr; padding: 56px 24px 32px; } .masters .crown { order: -1; max-width: 180px; } }
+    @keyframes fall {
+      0% { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+      10% { opacity: .9; }
+      100% { transform: translateY(var(--fall, 520px)) rotate(var(--spin, 360deg)); opacity: 0; }
+    }
+
+    /* Hero text: staggered entrance */
+    .hero .tag, .hero h1 span, .hero p.sub, .hero-cta { opacity: 0; transform: translateY(24px); animation: rise .8s cubic-bezier(.2,.8,.2,1) forwards; }
+    .hero .tag { animation-delay: .1s; }
+    .hero h1 span:nth-child(1) { animation-delay: .25s; }
+    .hero h1 span:nth-child(2) { animation-delay: .45s; }
+    .hero p.sub { animation-delay: .65s; }
+    .hero-cta { animation-delay: .85s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    /* Neon flicker + pulse on "0% excuses." */
+    .hero h1 span.glow { animation: rise .8s cubic-bezier(.2,.8,.2,1) .45s forwards, neon 3s ease-in-out 1.4s infinite; }
+    @keyframes neon {
+      0%, 100% { text-shadow: 0 0 18px rgba(157,255,0,.45); }
+      50% { text-shadow: 0 0 34px rgba(157,255,0,.9), 0 0 60px rgba(157,255,0,.35); }
+      52% { text-shadow: none; }
+      54% { text-shadow: 0 0 34px rgba(157,255,0,.9); }
+    }
+
+    /* Buttons: shine sweep + pulsing main CTA */
+    .btn { position: relative; overflow: hidden; }
+    .btn-primary::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255,255,255,.55), transparent);
+      animation: shine 3.5s ease-in-out infinite;
+    }
+    @keyframes shine { 0%, 60% { left: -120%; } 100% { left: 140%; } }
+    .nav-cta { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(157,255,0,.55); } 50% { box-shadow: 0 0 0 10px rgba(157,255,0,0); } }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+    .reveal.left { transform: translateX(-50px); }
+    .reveal.right { transform: translateX(50px); }
+    .reveal.zoom { transform: scale(.85); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Lies get crossed out one by one */
+    .col.lies li { text-decoration: none; position: relative; width: fit-content; }
+    .col.lies li::after {
+      content: ""; position: absolute; left: 0; top: 52%; height: 2px; width: 0; background: var(--red);
+      transition: width .5s ease;
+    }
+    .compare.in .col.lies li::after { width: 100%; }
+    .compare.in .col.lies li:nth-child(1)::after { transition-delay: .4s; }
+    .compare.in .col.lies li:nth-child(2)::after { transition-delay: .7s; }
+    .compare.in .col.lies li:nth-child(3)::after { transition-delay: 1s; }
+    .compare.in .col.lies li:nth-child(4)::after { transition-delay: 1.3s; }
+    .compare.in .col.lies li:nth-child(5)::after { transition-delay: 1.6s; }
+    .col.truth li { opacity: 0; transform: translateX(20px); transition: opacity .5s, transform .5s; }
+    .compare.in .col.truth li { opacity: 1; transform: none; }
+    .compare.in .col.truth li:nth-child(1) { transition-delay: .6s; }
+    .compare.in .col.truth li:nth-child(2) { transition-delay: .9s; }
+    .compare.in .col.truth li:nth-child(3) { transition-delay: 1.2s; }
+    .compare.in .col.truth li:nth-child(4) { transition-delay: 1.5s; }
+    .compare.in .col.truth li:nth-child(5) { transition-delay: 1.8s; }
+
+    /* Nutrition facts rows print one by one */
+    .facts .row { opacity: 0; transform: translateX(-16px); transition: opacity .4s, transform .4s; }
+    .facts.in .row { opacity: 1; transform: none; }
+    .facts.in .row:nth-of-type(1) { transition-delay: .10s; } .facts.in .row:nth-of-type(2) { transition-delay: .18s; }
+    .facts.in .row:nth-of-type(3) { transition-delay: .26s; } .facts.in .row:nth-of-type(4) { transition-delay: .34s; }
+    .facts.in .row:nth-of-type(5) { transition-delay: .42s; } .facts.in .row:nth-of-type(6) { transition-delay: .50s; }
+    .facts.in .row:nth-of-type(7) { transition-delay: .58s; } .facts.in .row:nth-of-type(8) { transition-delay: .66s; }
+    .facts.in .row:nth-of-type(9) { transition-delay: .74s; } .facts.in .row:nth-of-type(10) { transition-delay: .82s; }
+    .facts.in .row:nth-of-type(11) { transition-delay: .90s; } .facts.in .row:nth-of-type(12) { transition-delay: .98s; }
+    .count { font-variant-numeric: tabular-nums; }
+
+    /* 3D tilt on cards */
+    .tilt { transform-style: preserve-3d; }
+    .tilt.tilting { transition: transform .2s ease, box-shadow .2s ease !important; transition-delay: 0s !important; }
+
+    /* Scroll progress bar */
+    .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--lime); box-shadow: 0 0 12px var(--lime); z-index: 30; }
+
+    /* Mascot sip on hover */
+    .mascot-card:hover { animation-play-state: paused; }
+    .mascot-card img { transition: transform .4s ease; }
+    .mascot-card:hover img { transform: scale(1.06) rotate(-2deg); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal, .hero .tag, .hero h1 span, .hero p.sub, .hero-cta, .facts .row, .col.truth li { opacity: 1 !important; transform: none !important; }
+      .col.lies li::after { width: 100% !important; }
+      .bills { display: none; }
+    }
 
     /* COMMUNITY */
     .socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
@@ -218,6 +308,8 @@
 </head>
 <body>
 
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
   <nav>
     <div class="wrap">
       <a class="brand" href="#top"><img src="mascot.jpg" alt="">RichJuice</a>
@@ -232,7 +324,7 @@
   </nav>
 
   <header class="hero" id="top">
-    <div class="hero-banner"><img src="banner.jpg" alt="RichJuice leaning on a green sports car in Juice City at night"></div>
+    <div class="hero-banner"><img src="banner.jpg" alt="RichJuice leaning on a green sports car in Juice City at night"><div class="bills" id="bills" aria-hidden="true"></div></div>
     <div class="wrap">
       <span class="tag">$RJUICE · Solana · Fair launch on pump.fun</span>
       <h1><span>100% natural.</span><span class="lime glow">0% excuses.</span></h1>
@@ -253,7 +345,7 @@
 
   <section id="manifesto">
     <div class="wrap manifesto-grid">
-      <div class="manifesto">
+      <div class="manifesto reveal left">
         <div class="eyebrow">The manifesto</div>
         <h2>We all know <span class="lime">why we're here.</span></h2>
         <p>Every memecoin tells you a story. <strong>A revolution. A community. A utility nobody will ever use.</strong> A roadmap that dies in week two.</p>
@@ -262,7 +354,7 @@
         <p>You didn't come here for the technology. You came here because you're thirsty. <strong>So are we.</strong> At least we're saying it out loud.</p>
         <div class="sign">— Stay thirsty. 🧃</div>
       </div>
-      <div class="mascot-card">
+      <div class="mascot-card reveal zoom">
         <img src="mascot.jpg" alt="RichJuice, a green juice carton with arms crossed" loading="lazy">
         <div class="badge">Not impressed by your roadmap.</div>
       </div>
@@ -271,10 +363,12 @@
 
   <section class="alt">
     <div class="wrap">
-      <div class="eyebrow">Them vs. us</div>
-      <h2>Other coins sell you a dream.<br><span class="lime">We sell you juice.</span></h2>
-      <div class="compare">
-        <div class="col lies">
+      <div class="reveal">
+        <div class="eyebrow">Them vs. us</div>
+        <h2>Other coins sell you a dream.<br><span class="lime">We sell you juice.</span></h2>
+      </div>
+      <div class="compare reveal" data-stagger>
+        <div class="col lies tilt">
           <h3>What they promise</h3>
           <ul>
             <li>✕ "Revolutionary utility"</li>
@@ -284,7 +378,7 @@
             <li>✕ Secret team wallets</li>
           </ul>
         </div>
-        <div class="col truth">
+        <div class="col truth tilt">
           <h3>What RichJuice gives you</h3>
           <ul>
             <li>🧃 A juice carton. That's it.</li>
@@ -300,7 +394,7 @@
 
   <section id="facts">
     <div class="wrap facts-grid">
-      <div>
+      <div class="reveal left">
         <div class="eyebrow">Tokenomics</div>
         <h2>Read the <span class="lime">label.</span></h2>
         <p class="lead">Other coins hide the ingredients. We print them on the carton. Fair launch on pump.fun: no presale, no secret allocations, same starting price for everyone.</p>
@@ -310,11 +404,11 @@
           <p class="warn">The contract address will only be posted here, on our official X and in our Telegram. Anything else is fake.</p>
         </div>
       </div>
-      <div class="facts" role="table" aria-label="RichJuice nutrition facts">
+      <div class="facts reveal right tilt" role="table" aria-label="RichJuice nutrition facts">
         <h3>Nutrition Facts</h3>
         <div class="row"><b>Ticker</b><span>$RJUICE (Solana)</span></div>
         <div class="row"><b>Serving size</b><span>1 carton</span></div>
-        <div class="row thick"><b>Total supply</b><span>1,000,000,000</span></div>
+        <div class="row thick"><b>Total supply</b><span class="count" data-to="1000000000">1,000,000,000</span></div>
         <div class="row"><b>Launch</b><span class="ok">Fair launch · pump.fun</span></div>
         <div class="row"><b>Presale</b><span class="ok">0g</span></div>
         <div class="row"><b>Mint authority</b><span class="ok">Revoked</span></div>
@@ -331,42 +425,26 @@
 
   <section class="alt" id="buy">
     <div class="wrap">
-      <div class="eyebrow">How to drink</div>
-      <h2>Get thirsty in <span class="lime">4 steps.</span></h2>
-      <div class="steps">
-        <div class="step"><h3>Get a wallet</h3><p>Download Phantom or Solflare. Write your recovery phrase on paper. Never share it with anyone.</p></div>
-        <div class="step"><h3>Get SOL</h3><p>Buy SOL on an exchange and send it to your wallet.</p></div>
-        <div class="step"><h3>Swap for $RJUICE</h3><p>At launch, open the official link from this site or our X, or paste the contract address in pump.fun or your wallet.</p></div>
-        <div class="step"><h3>Stay thirsty</h3><p>Join the Telegram, make memes, and never put in more than you can afford to lose.</p></div>
+      <div class="reveal">
+        <div class="eyebrow">How to drink</div>
+        <h2>Get thirsty in <span class="lime">4 steps.</span></h2>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="masters">
-        <div>
-          <div class="eyebrow">Juice Masters</div>
-          <h2>Every week, <span class="gold">a new king.</span></h2>
-          <p class="lead">One challenge per week in our Telegram. Best entry wins the crown.</p>
-          <ul>
-            <li>🎨 <b>Meme contest</b> — best RichJuice meme</li>
-            <li>📸 <b>#RichJuiceChallenge</b> — your own carton in the wild</li>
-            <li>🎄 <b>Christmas memes</b> — Juicemas edition</li>
-            <li>🔥 <b>The Roast</b> — roast the worst coin of 2026</li>
-          </ul>
-          <a class="btn btn-primary" href="https://t.me/richjuicecoin" target="_blank" rel="noopener">Enter the juice bar</a>
-        </div>
-        <div class="crown" aria-hidden="true"><span>👑</span><img src="mascot.jpg" alt="" loading="lazy"></div>
+      <div class="steps">
+        <div class="step reveal tilt"><h3>Get a wallet</h3><p>Download Phantom or Solflare. Write your recovery phrase on paper. Never share it with anyone.</p></div>
+        <div class="step reveal tilt" style="transition-delay:.12s"><h3>Get SOL</h3><p>Buy SOL on an exchange and send it to your wallet.</p></div>
+        <div class="step reveal tilt" style="transition-delay:.24s"><h3>Swap for $RJUICE</h3><p>At launch, open the official link from this site or our X, or paste the contract address in pump.fun or your wallet.</p></div>
+        <div class="step reveal tilt" style="transition-delay:.36s"><h3>Stay thirsty</h3><p>Join the Telegram, make memes, and never put in more than you can afford to lose.</p></div>
       </div>
     </div>
   </section>
 
   <section class="alt" id="community">
     <div class="wrap">
-      <div class="eyebrow">Community</div>
-      <h2>Join <span class="lime">the thirst.</span></h2>
-      <div class="socials">
+      <div class="reveal">
+        <div class="eyebrow">Community</div>
+        <h2>Join <span class="lime">the thirst.</span></h2>
+      </div>
+      <div class="socials reveal zoom">
         <a class="social" href="https://x.com/richjuicecoin" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           <div><b>X</b><span>@richjuicecoin</span></div>
@@ -407,6 +485,75 @@
         setTimeout(() => (btn.textContent = "Copy"), 2000);
       });
     }
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Money rain
+    const bills = document.getElementById("bills");
+    if (bills && !reduceMotion) {
+      const icons = ["💵", "💸", "💵", "🧃", "💵"];
+      const count = window.innerWidth < 760 ? 9 : 18;
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement("span");
+        b.className = "bill";
+        b.textContent = icons[i % icons.length];
+        b.style.left = Math.random() * 100 + "%";
+        b.style.fontSize = 18 + Math.random() * 22 + "px";
+        b.style.animationDuration = 5 + Math.random() * 6 + "s";
+        b.style.animationDelay = -Math.random() * 10 + "s";
+        b.style.setProperty("--fall", bills.offsetHeight + 80 + "px");
+        b.style.setProperty("--spin", (Math.random() > .5 ? 1 : -1) * (180 + Math.random() * 360) + "deg");
+        bills.appendChild(b);
+      }
+    }
+
+    // Scroll reveal
+    const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          if (e.target.classList.contains("facts")) countUp(e.target.querySelector(".count"));
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.18 }) : null;
+    document.querySelectorAll(".reveal").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+
+    // Supply counter
+    function countUp(el) {
+      if (!el || reduceMotion) return;
+      const to = Number(el.dataset.to), start = performance.now(), dur = 1600;
+      const step = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    // 3D tilt (desktop only)
+    if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+      document.querySelectorAll(".tilt").forEach((card) => {
+        card.addEventListener("mouseenter", () => card.classList.add("tilting"));
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+          card.style.boxShadow = "0 20px 50px rgba(157,255,0,.18)";
+        });
+        card.addEventListener("mouseleave", () => { card.style.transform = ""; card.style.boxShadow = ""; });
+      });
+    }
+
+    // Scroll progress bar
+    const bar = document.getElementById("progress");
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%";
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
     if (PUMP_URL) {
       const buy = document.getElementById("buy-btn");
       buy.textContent = "🧃 Buy $RJUICE";
