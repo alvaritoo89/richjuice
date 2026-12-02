@@ -7,24 +7,25 @@
   <meta name="description" content="100% natural. 0% excuses. The only memecoin that doesn't lie to you. $RJUICE on Solana.">
   <meta property="og:title" content="RichJuice 🧃 $RJUICE">
   <meta property="og:description" content="100% natural. 0% excuses. The only memecoin that doesn't lie to you.">
-  <meta property="og:image" content="https://alvaritoo89.github.io/richjuice/richjuice.png">
+  <meta property="og:image" content="https://alvaritoo89.github.io/richjuice/banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@richjuicecoin">
-  <link rel="icon" type="image/png" href="richjuice.png">
+  <link rel="icon" type="image/jpeg" href="mascot.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0f0a;
-      --bg-2: #121a10;
-      --card: #172214;
-      --lime: #7CFC00;
-      --lime-2: #3ccf1f;
+      --bg: #060b06;
+      --bg-2: #0c150b;
+      --card: #111d0f;
+      --lime: #9dff00;
+      --lime-2: #5fd400;
+      --gold: #e8c547;
       --text: #f2f7ee;
       --muted: #a3b39b;
       --red: #ff4d4d;
-      --line: #2a3a24;
+      --line: #22331d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
@@ -37,177 +38,208 @@
       overflow-x: hidden;
     }
     a { color: inherit; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    h1, h2, .display { font-family: "Archivo Black", "Inter", sans-serif; letter-spacing: -0.01em; line-height: 1.05; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3, .display { font-family: "Archivo Black", "Inter", sans-serif; letter-spacing: -0.01em; line-height: 1.05; }
     .lime { color: var(--lime); }
+    .gold { color: var(--gold); }
+    .glow { text-shadow: 0 0 24px rgba(157, 255, 0, .55); }
 
     /* NAV */
     nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(11, 15, 10, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      background: rgba(6, 11, 6, .72);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(157, 255, 0, .15);
     }
     nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
     .brand { display: flex; align-items: center; gap: 10px; font-family: "Archivo Black", sans-serif; font-size: 20px; text-decoration: none; }
-    .brand img { width: 36px; height: 36px; border-radius: 50%; background: #fff; object-fit: contain; }
-    .nav-links { display: flex; gap: 22px; font-weight: 600; font-size: 15px; }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--lime); }
+    .nav-links { display: flex; gap: 24px; font-weight: 600; font-size: 15px; }
     .nav-links a { text-decoration: none; color: var(--muted); }
     .nav-links a:hover { color: var(--lime); }
-    @media (max-width: 720px) { .nav-links { display: none; } }
+    .nav-cta { padding: 8px 16px !important; font-size: 14px !important; }
+    @media (max-width: 760px) { .nav-links { display: none; } }
 
     /* BUTTONS */
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 14px 26px; border-radius: 999px;
-      font-weight: 800; font-size: 16px; text-decoration: none;
-      border: 2px solid var(--lime); transition: transform .15s, background .15s;
+      font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer;
+      border: 2px solid var(--lime); transition: transform .15s, box-shadow .15s;
+      font-family: inherit;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--lime); color: #0b0f0a; }
-    .btn-ghost { color: var(--lime); }
-    .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
-    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(157, 255, 0, .35); }
+    .btn-primary { background: var(--lime); color: #071006; }
+    .btn-ghost { color: var(--lime); background: rgba(6, 11, 6, .55); }
+    .btn[aria-disabled="true"] { cursor: default; }
 
     /* HERO */
-    .hero { position: relative; padding: 70px 0 90px; overflow: hidden; }
-    .hero::before {
-      content: ""; position: absolute; inset: -20% -10% auto -10%; height: 120%;
-      background: radial-gradient(circle at 70% 40%, rgba(124, 252, 0, .22), transparent 55%);
-      pointer-events: none;
+    .hero { position: relative; padding: 64px 0 70px; }
+    .hero-banner { position: relative; width: 100%; }
+    .hero-banner img { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; }
+    .hero-banner::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+      background: linear-gradient(to bottom, transparent, var(--bg));
     }
-    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .hero .wrap { position: relative; z-index: 1; width: 100%; margin-top: -40px; }
     .tag {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
-      border: 1px solid var(--lime); color: var(--lime);
+      border: 1px solid var(--lime); color: var(--lime); background: rgba(6,11,6,.6);
       font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
     }
-    .hero h1 { font-size: clamp(48px, 9vw, 104px); margin: 18px 0 10px; }
+    .hero h1 { font-size: clamp(46px, 8.5vw, 112px); margin: 18px 0 14px; }
     .hero h1 span { display: block; }
-    .hero p.sub { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); max-width: 520px; margin-bottom: 32px; }
+    .hero p.sub { font-size: clamp(18px, 2.3vw, 22px); color: #d6e2cf; max-width: 560px; margin-bottom: 30px; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
-    .hero-img { position: relative; display: flex; justify-content: center; }
-    .hero-img .disc {
-      width: min(420px, 85vw); aspect-ratio: 1; border-radius: 50%;
-      background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden;
-      box-shadow: 0 0 0 10px var(--bg-2), 0 0 0 12px var(--lime), 0 30px 80px rgba(124, 252, 0, .25);
-      animation: float 5s ease-in-out infinite;
-    }
-    .hero-img img { width: 88%; height: 88%; object-fit: contain; }
-    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
-    @media (prefers-reduced-motion: reduce) { .hero-img .disc { animation: none; } }
-    @media (max-width: 860px) {
-      .hero { padding: 40px 0 60px; }
-      .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+    @media (max-width: 760px) {
+      .hero { padding-bottom: 56px; }
+      .hero-banner img { aspect-ratio: 16 / 10; object-position: 25% center; }
+      .hero .wrap { text-align: center; margin-top: -20px; }
       .hero p.sub { margin-left: auto; margin-right: auto; }
       .hero-cta { justify-content: center; }
-      .hero-img { order: -1; }
-      .hero-img .disc { width: min(280px, 70vw); }
     }
 
     /* MARQUEE */
-    .marquee { background: var(--lime); color: #0b0f0a; overflow: hidden; white-space: nowrap; padding: 14px 0; }
-    .marquee-track { display: inline-block; animation: scroll 28s linear infinite; font-family: "Archivo Black", sans-serif; font-size: 20px; }
+    .marquee { background: var(--lime); color: #071006; overflow: hidden; white-space: nowrap; padding: 14px 0; transform: rotate(-1.2deg); margin: 10px -10px; }
+    .marquee-track { display: inline-block; animation: scroll 30s linear infinite; font-family: "Archivo Black", sans-serif; font-size: 20px; }
     .marquee-track span { margin: 0 22px; }
     @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
 
     /* SECTIONS */
-    section { padding: 90px 0; }
+    section { padding: 100px 0; }
     section.alt { background: var(--bg-2); }
     .eyebrow { color: var(--lime); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; margin-bottom: 12px; }
     h2 { font-size: clamp(34px, 5.5vw, 60px); margin-bottom: 24px; }
+    .lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 640px; }
 
     /* MANIFESTO */
-    .manifesto { max-width: 760px; }
-    .manifesto p { font-size: clamp(18px, 2.2vw, 22px); margin-bottom: 18px; color: var(--muted); }
+    .manifesto-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+    .manifesto p { font-size: clamp(18px, 2.1vw, 21px); margin-bottom: 18px; color: var(--muted); }
     .manifesto p strong { color: var(--text); }
-    .manifesto .sign { font-family: "Archivo Black", sans-serif; color: var(--lime); font-size: 26px; margin-top: 28px; }
+    .manifesto .sign { font-family: "Archivo Black", sans-serif; color: var(--lime); font-size: 26px; margin-top: 26px; }
+    .mascot-card {
+      position: relative; border-radius: 28px; overflow: hidden;
+      border: 2px solid var(--lime);
+      box-shadow: 0 0 0 8px rgba(157,255,0,.08), 0 30px 80px rgba(157, 255, 0, .22);
+      animation: float 5s ease-in-out infinite;
+    }
+    .mascot-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .mascot-card .badge {
+      position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px;
+      background: #071006; color: var(--lime); font-weight: 800; font-size: 14px;
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-12px) rotate(1.5deg); } }
+    @media (prefers-reduced-motion: reduce) { .mascot-card { animation: none; } }
+    @media (max-width: 860px) {
+      .manifesto-grid { grid-template-columns: 1fr; gap: 40px; }
+      .mascot-card { max-width: 380px; margin: 0 auto; order: -1; }
+    }
 
-    /* LIES vs TRUTH */
+    /* THEM VS US */
     .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; }
-    .col { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
-    .col h3 { font-family: "Archivo Black", sans-serif; font-size: 22px; margin-bottom: 18px; }
+    .col { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
+    .col h3 { font-size: 22px; margin-bottom: 18px; }
     .col ul { list-style: none; display: grid; gap: 12px; }
-    .col li { font-size: 17px; display: flex; gap: 10px; align-items: baseline; }
+    .col li { font-size: 17px; }
     .col.lies h3 { color: var(--red); }
     .col.lies li { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
-    .col.truth { border-color: var(--lime); }
+    .col.truth { border-color: var(--lime); box-shadow: 0 0 40px rgba(157,255,0,.12); }
     .col.truth h3 { color: var(--lime); }
     @media (max-width: 720px) { .compare { grid-template-columns: 1fr; } }
 
-    /* TOKENOMICS */
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-    .stat .k { color: var(--muted); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
-    .stat .v { font-family: "Archivo Black", sans-serif; font-size: 26px; margin-top: 6px; color: var(--lime); }
-    .stat .n { color: var(--muted); font-size: 14px; margin-top: 4px; }
-    @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 460px) { .stats { grid-template-columns: 1fr; } }
+    /* NUTRITION FACTS = TOKENOMICS */
+    .facts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .facts {
+      background: #000; color: #fff; border-radius: 26px; padding: 30px 30px 26px;
+      border: 3px solid #fff; max-width: 460px; width: 100%;
+      font-family: "Inter", sans-serif;
+    }
+    .facts h3 { font-size: 34px; letter-spacing: .01em; border-bottom: 10px solid #fff; padding-bottom: 8px; margin-bottom: 6px; }
+    .facts .row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #3a3a3a; font-size: 16px; }
+    .facts .row b { font-weight: 800; }
+    .facts .row span { text-align: right; color: #e6e6e6; }
+    .facts .row.thick { border-bottom: 5px solid #fff; }
+    .facts .row .ok { color: var(--lime); font-weight: 800; }
+    .facts .foot { font-size: 13px; color: #bdbdbd; margin-top: 12px; line-height: 1.5; }
     .ca {
-      margin-top: 24px; background: var(--card); border: 1px dashed var(--lime); border-radius: 18px;
+      margin-top: 28px; background: var(--card); border: 1px dashed var(--lime); border-radius: 18px;
       padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
     }
     .ca code { font-family: ui-monospace, Consolas, monospace; font-size: 15px; word-break: break-all; color: var(--text); }
     .ca .warn { color: var(--muted); font-size: 14px; width: 100%; }
+    @media (max-width: 860px) { .facts-grid { grid-template-columns: 1fr; } .facts { margin: 0 auto; } }
 
     /* STEPS */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
-    .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; position: relative; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; margin-top: 10px; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
     .step::before {
       counter-increment: s; content: counter(s);
-      font-family: "Archivo Black", sans-serif; font-size: 42px; color: var(--lime); line-height: 1; display: block; margin-bottom: 10px;
+      font-family: "Archivo Black", sans-serif; font-size: 44px; color: var(--lime); line-height: 1; display: block; margin-bottom: 12px;
     }
-    .step h3 { font-size: 18px; margin-bottom: 6px; }
+    .step h3 { font-size: 19px; margin-bottom: 8px; }
     .step p { color: var(--muted); font-size: 15px; }
-    @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 460px) { .steps { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+
+    /* JUICE MASTERS */
+    .masters {
+      position: relative; border-radius: 28px; overflow: hidden;
+      background: linear-gradient(135deg, #0f1f0c, #071006);
+      border: 1px solid var(--line); padding: 48px;
+      display: grid; grid-template-columns: 1.3fr .7fr; gap: 30px; align-items: center;
+    }
+    .masters .crown { position: relative; max-width: 260px; margin: 0 auto; }
+    .masters .crown img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--gold); box-shadow: 0 0 40px rgba(232,197,71,.35); }
+    .masters .crown span { position: absolute; top: -34px; left: 50%; transform: translateX(-50%) rotate(-8deg); font-size: 64px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+    .masters ul { list-style: none; display: grid; gap: 10px; margin: 18px 0 26px; }
+    .masters li { color: var(--muted); font-size: 17px; }
+    .masters li b { color: var(--text); }
+    @media (max-width: 760px) { .masters { grid-template-columns: 1fr; padding: 56px 24px 32px; } .masters .crown { order: -1; max-width: 180px; } }
 
     /* COMMUNITY */
-    .socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
     .social {
-      display: flex; align-items: center; gap: 16px; padding: 24px; border-radius: 18px;
+      display: flex; align-items: center; gap: 16px; padding: 26px; border-radius: 20px;
       background: var(--card); border: 1px solid var(--line); text-decoration: none; transition: border-color .15s, transform .15s;
     }
     .social:hover { border-color: var(--lime); transform: translateY(-3px); }
     .social svg { width: 36px; height: 36px; fill: var(--lime); flex-shrink: 0; }
     .social b { display: block; font-size: 18px; }
     .social span { color: var(--muted); font-size: 14px; }
-    @media (max-width: 720px) { .socials { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .socials { grid-template-columns: 1fr; } }
 
     /* FOOTER */
-    footer { border-top: 1px solid var(--line); padding: 40px 0 50px; color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding: 44px 0 54px; color: var(--muted); font-size: 14px; }
     footer .big { font-family: "Archivo Black", sans-serif; color: var(--text); font-size: 22px; margin-bottom: 14px; }
-    footer .disclaimer { max-width: 760px; }
+    footer .disclaimer { max-width: 780px; }
   </style>
 </head>
 <body>
 
   <nav>
     <div class="wrap">
-      <a class="brand" href="#top"><img src="richjuice.png" alt="">RichJuice</a>
+      <a class="brand" href="#top"><img src="mascot.jpg" alt="">RichJuice</a>
       <div class="nav-links">
         <a href="#manifesto">Manifesto</a>
-        <a href="#tokenomics">Tokenomics</a>
+        <a href="#facts">Nutrition Facts</a>
         <a href="#buy">How to buy</a>
         <a href="#community">Community</a>
       </div>
+      <a class="btn btn-primary nav-cta" href="https://t.me/richjuicecoin" target="_blank" rel="noopener">Join 🧃</a>
     </div>
   </nav>
 
   <header class="hero" id="top">
+    <div class="hero-banner"><img src="banner.jpg" alt="RichJuice leaning on a green sports car in Juice City at night"></div>
     <div class="wrap">
-      <div>
-        <span class="tag">$RJUICE · Solana</span>
-        <h1><span>100% natural.</span><span class="lime">0% excuses.</span></h1>
-        <p class="sub">Every memecoin lies to you. This one doesn't. No roadmap. No fake utility. No promises. Just juice.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#buy" aria-disabled="true">🧃 Coming soon</a>
-          <a class="btn btn-ghost" href="#community">Join the thirst</a>
-        </div>
-      </div>
-      <div class="hero-img">
-        <div class="disc"><img src="richjuice.png" alt="RichJuice carton mascot"></div>
+      <span class="tag">$RJUICE · Solana · Fair launch on pump.fun</span>
+      <h1><span>100% natural.</span><span class="lime glow">0% excuses.</span></h1>
+      <p class="sub">Welcome to Juice City. Every memecoin lies to you. This one doesn't. No roadmap. No fake utility. No promises. Just juice.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#buy" id="buy-btn" aria-disabled="true">🧃 Launching soon</a>
+        <a class="btn btn-ghost" href="https://t.me/richjuicecoin" target="_blank" rel="noopener">Join the thirst</a>
       </div>
     </div>
   </header>
@@ -220,14 +252,20 @@
   </div>
 
   <section id="manifesto">
-    <div class="wrap manifesto">
-      <div class="eyebrow">The manifesto</div>
-      <h2>We all know <span class="lime">why we're here.</span></h2>
-      <p>Every memecoin tells you a story. <strong>A revolution. A community. A utility nobody will ever use.</strong> A roadmap that dies in week two.</p>
-      <p>We're not doing that.</p>
-      <p>RichJuice is a memecoin. <strong>It has no utility. It has no roadmap. It makes no promises.</strong> It's a green juice carton with an attitude, and it's more honest than 99% of crypto.</p>
-      <p>You didn't come here for the technology. You came here because you're thirsty. <strong>So are we.</strong> At least we're saying it out loud.</p>
-      <div class="sign">— Stay thirsty. 🧃</div>
+    <div class="wrap manifesto-grid">
+      <div class="manifesto">
+        <div class="eyebrow">The manifesto</div>
+        <h2>We all know <span class="lime">why we're here.</span></h2>
+        <p>Every memecoin tells you a story. <strong>A revolution. A community. A utility nobody will ever use.</strong> A roadmap that dies in week two.</p>
+        <p>We're not doing that.</p>
+        <p>RichJuice is a memecoin. <strong>No utility. No roadmap. No promises.</strong> It's a green juice carton with an attitude, and it's more honest than 99% of crypto.</p>
+        <p>You didn't come here for the technology. You came here because you're thirsty. <strong>So are we.</strong> At least we're saying it out loud.</p>
+        <div class="sign">— Stay thirsty. 🧃</div>
+      </div>
+      <div class="mascot-card">
+        <img src="mascot.jpg" alt="RichJuice, a green juice carton with arms crossed" loading="lazy">
+        <div class="badge">Not impressed by your roadmap.</div>
+      </div>
     </div>
   </section>
 
@@ -242,8 +280,8 @@
             <li>✕ "Revolutionary utility"</li>
             <li>✕ A 4-phase roadmap</li>
             <li>✕ "Guaranteed 100x"</li>
-            <li>✕ "We're building a community"</li>
-            <li>✕ Anonymous dev wallets</li>
+            <li>✕ "Trust the dev"</li>
+            <li>✕ Secret team wallets</li>
           </ul>
         </div>
         <div class="col truth">
@@ -251,8 +289,8 @@
           <ul>
             <li>🧃 A juice carton. That's it.</li>
             <li>🧃 Zero promises. Zero lies.</li>
-            <li>🧃 Fixed supply: mint authority revoked</li>
-            <li>🧃 No freeze authority. Ever.</li>
+            <li>🧃 Fair launch: same start for everyone</li>
+            <li>🧃 Liquidity burned at graduation</li>
             <li>🧃 Memes. Lots of memes.</li>
           </ul>
         </div>
@@ -260,38 +298,71 @@
     </div>
   </section>
 
-  <section id="tokenomics">
-    <div class="wrap">
-      <div class="eyebrow">Tokenomics</div>
-      <h2>Simple. <span class="lime">Like juice.</span></h2>
-      <div class="stats">
-        <div class="stat"><div class="k">Total supply</div><div class="v">1,000,000,000</div><div class="n">Fixed forever</div></div>
-        <div class="stat"><div class="k">Mint authority</div><div class="v">Revoked</div><div class="n">No more tokens. Ever.</div></div>
-        <div class="stat"><div class="k">Freeze authority</div><div class="v">None</div><div class="n">Nobody can freeze you</div></div>
-        <div class="stat"><div class="k">Taxes</div><div class="v">0%</div><div class="n">Buy and sell clean</div></div>
+  <section id="facts">
+    <div class="wrap facts-grid">
+      <div>
+        <div class="eyebrow">Tokenomics</div>
+        <h2>Read the <span class="lime">label.</span></h2>
+        <p class="lead">Other coins hide the ingredients. We print them on the carton. Fair launch on pump.fun: no presale, no secret allocations, same starting price for everyone.</p>
+        <div class="ca">
+          <div><b>Contract address</b><br><code id="ca">Revealed at launch 🧃</code></div>
+          <button class="btn btn-ghost" id="copy" type="button" hidden>Copy</button>
+          <p class="warn">The contract address will only be posted here, on our official X and in our Telegram. Anything else is fake.</p>
+        </div>
       </div>
-      <div class="ca">
-        <div><b>Contract address</b><br><code id="ca">Revealed at launch 🧃</code></div>
-        <button class="btn btn-ghost" id="copy" type="button" hidden>Copy</button>
-        <p class="warn">The contract address will only be posted here, on our official X and in our Telegram. Anything else is fake.</p>
+      <div class="facts" role="table" aria-label="RichJuice nutrition facts">
+        <h3>Nutrition Facts</h3>
+        <div class="row"><b>Ticker</b><span>$RJUICE (Solana)</span></div>
+        <div class="row"><b>Serving size</b><span>1 carton</span></div>
+        <div class="row thick"><b>Total supply</b><span>1,000,000,000</span></div>
+        <div class="row"><b>Launch</b><span class="ok">Fair launch · pump.fun</span></div>
+        <div class="row"><b>Presale</b><span class="ok">0g</span></div>
+        <div class="row"><b>Mint authority</b><span class="ok">Revoked</span></div>
+        <div class="row"><b>Freeze authority</b><span class="ok">None</span></div>
+        <div class="row"><b>Liquidity</b><span class="ok">Burned at graduation</span></div>
+        <div class="row"><b>Fake utility</b><span>0g</span></div>
+        <div class="row"><b>Roadmap</b><span>0g</span></div>
+        <div class="row"><b>Excuses</b><span>0%</span></div>
+        <div class="row thick"><b>Attitude</b><span>100% natural</span></div>
+        <p class="foot">It's a green juice carton with an attitude, and it's more honest than 99% of crypto.</p>
       </div>
     </div>
   </section>
 
   <section class="alt" id="buy">
     <div class="wrap">
-      <div class="eyebrow">How to buy</div>
+      <div class="eyebrow">How to drink</div>
       <h2>Get thirsty in <span class="lime">4 steps.</span></h2>
       <div class="steps">
-        <div class="step"><h3>Get a wallet</h3><p>Download Phantom or Solflare. Write your recovery phrase on paper. Never share it.</p></div>
+        <div class="step"><h3>Get a wallet</h3><p>Download Phantom or Solflare. Write your recovery phrase on paper. Never share it with anyone.</p></div>
         <div class="step"><h3>Get SOL</h3><p>Buy SOL on an exchange and send it to your wallet.</p></div>
-        <div class="step"><h3>Swap for $RJUICE</h3><p>Paste the official contract address in your wallet or on Jupiter and swap. Available at launch.</p></div>
-        <div class="step"><h3>Stay thirsty</h3><p>Join the Telegram, make memes, and don't put in more than you can afford to lose.</p></div>
+        <div class="step"><h3>Swap for $RJUICE</h3><p>At launch, open the official link from this site or our X, or paste the contract address in pump.fun or your wallet.</p></div>
+        <div class="step"><h3>Stay thirsty</h3><p>Join the Telegram, make memes, and never put in more than you can afford to lose.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="community">
+  <section>
+    <div class="wrap">
+      <div class="masters">
+        <div>
+          <div class="eyebrow">Juice Masters</div>
+          <h2>Every week, <span class="gold">a new king.</span></h2>
+          <p class="lead">One challenge per week in our Telegram. Best entry wins the crown.</p>
+          <ul>
+            <li>🎨 <b>Meme contest</b> — best RichJuice meme</li>
+            <li>📸 <b>#RichJuiceChallenge</b> — your own carton in the wild</li>
+            <li>🎄 <b>Christmas memes</b> — Juicemas edition</li>
+            <li>🔥 <b>The Roast</b> — roast the worst coin of 2026</li>
+          </ul>
+          <a class="btn btn-primary" href="https://t.me/richjuicecoin" target="_blank" rel="noopener">Enter the juice bar</a>
+        </div>
+        <div class="crown" aria-hidden="true"><span>👑</span><img src="mascot.jpg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="community">
     <div class="wrap">
       <div class="eyebrow">Community</div>
       <h2>Join <span class="lime">the thirst.</span></h2>
@@ -321,8 +392,10 @@
   </footer>
 
   <script>
-    // At launch: put the contract address here and the Copy button appears
+    // DÍA DEL LANZAMIENTO: pon aquí la dirección del token (CA) y el enlace de pump.fun.
     const CONTRACT_ADDRESS = "";
+    const PUMP_URL = ""; // ej: "https://pump.fun/coin/TU_CA"
+
     if (CONTRACT_ADDRESS) {
       const ca = document.getElementById("ca");
       const btn = document.getElementById("copy");
@@ -333,6 +406,14 @@
         catch { btn.textContent = "Select & copy"; }
         setTimeout(() => (btn.textContent = "Copy"), 2000);
       });
+    }
+    if (PUMP_URL) {
+      const buy = document.getElementById("buy-btn");
+      buy.textContent = "🧃 Buy $RJUICE";
+      buy.href = PUMP_URL;
+      buy.target = "_blank";
+      buy.rel = "noopener";
+      buy.removeAttribute("aria-disabled");
     }
   </script>
 </body>
