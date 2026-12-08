@@ -29,7 +29,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -92,6 +92,24 @@
     .hero h1 span { display: block; }
     .hero p.sub { font-size: clamp(18px, 2.3vw, 22px); color: #d6e2cf; max-width: 560px; margin-bottom: 30px; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+    .countdown { margin-top: 34px; opacity: 0; transform: translateY(24px); animation: rise .8s cubic-bezier(.2,.8,.2,1) 1.05s forwards; }
+    .countdown .cd-label { font-family: "Archivo Black", sans-serif; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--lime); margin-bottom: 12px; }
+    .countdown .cd-boxes { display: flex; gap: 12px; flex-wrap: wrap; }
+    .countdown .cd-box { min-width: 86px; padding: 14px 10px 10px; background: rgba(17,29,15,.85); border: 1px solid var(--line); border-radius: 16px; text-align: center; box-shadow: 0 0 0 1px rgba(157,255,0,.06), 0 10px 30px rgba(0,0,0,.35); }
+    .countdown .cd-num { display: block; font-family: "Archivo Black", sans-serif; font-size: clamp(30px, 5vw, 46px); line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+    .countdown .cd-box:last-child .cd-num { color: var(--lime); text-shadow: 0 0 18px rgba(157,255,0,.45); }
+    .countdown .cd-unit { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .countdown .cd-local { margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .countdown .cd-live { font-family: "Archivo Black", sans-serif; font-size: clamp(28px, 5vw, 44px); color: var(--lime); text-shadow: 0 0 24px rgba(157,255,0,.5); }
+    .cd-tick { animation: tick .35s ease-out; }
+    @keyframes tick { from { transform: translateY(-6px); opacity: .4; } to { transform: none; opacity: 1; } }
+    .trailer-frame { margin-top: 26px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 0 0 1px rgba(157,255,0,.08), 0 0 60px rgba(157,255,0,.12), 0 24px 60px rgba(0,0,0,.5); }
+    .trailer-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .safety { margin-top: 28px; padding: 22px 24px; border: 1px solid rgba(255,77,77,.35); background: rgba(255,77,77,.06); border-radius: 18px; }
+    .safety h3 { font-family: "Archivo Black", sans-serif; font-size: 20px; margin-bottom: 10px; }
+    .safety ul { list-style: none; display: grid; gap: 6px; color: #e6d6d6; }
+    .safety li b { color: var(--text); }
+    @media (max-width: 760px) { .countdown .cd-boxes { justify-content: center; } .countdown .cd-box { min-width: 70px; } }
     @media (max-width: 760px) {
       .hero { padding-bottom: 56px; }
       .hero-banner img { aspect-ratio: 16 / 10; object-position: 25% center; }
@@ -283,7 +301,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal, .hero .tag, .hero h1 span, .hero p.sub, .hero-cta, .facts .row, .col.truth li { opacity: 1 !important; transform: none !important; }
+      .reveal, .hero .tag, .hero h1 span, .hero p.sub, .hero-cta, .countdown,.facts .row, .col.truth li { opacity: 1 !important; transform: none !important; }
       .col.lies li::after { width: 100% !important; }
       .bills { display: none; }
     }
@@ -333,6 +351,16 @@
         <a class="btn btn-primary" href="#buy" id="buy-btn" aria-disabled="true">🧃 Launching soon</a>
         <a class="btn btn-ghost" href="https://t.me/richjuicecoin" target="_blank" rel="noopener">Join the thirst</a>
       </div>
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div class="cd-label">Launch · Thursday, Dec 10 · 18:00 CET / 17:00 UTC</div>
+        <div class="cd-boxes" id="cd-boxes">
+          <div class="cd-box"><span class="cd-num" id="cd-d">--</span><span class="cd-unit">Days</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-h">--</span><span class="cd-unit">Hours</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-m">--</span><span class="cd-unit">Min</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-s">--</span><span class="cd-unit">Sec</span></div>
+        </div>
+        <div class="cd-local" id="cd-local"></div>
+      </div>
     </div>
   </header>
 
@@ -342,6 +370,18 @@
       <span>100% NATURAL</span><span>🧃</span><span>0% EXCUSES</span><span>🧃</span><span>NO ROADMAP</span><span>🧃</span><span>JUST THIRST</span><span>🧃</span><span>WE ALL KNOW WHY WE'RE HERE</span><span>🧃</span>
     </div>
   </div>
+
+  <section id="trailer">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">The trailer</div>
+        <h2>Juice City is <span class="lime">waking up.</span></h2>
+      </div>
+      <div class="trailer-frame reveal zoom">
+        <video id="trailer-video" src="trailer.mp4" poster="trailer-poster.jpg" muted loop playsinline preload="metadata" controls aria-label="RichJuice launch trailer"></video>
+      </div>
+    </div>
+  </section>
 
   <section id="manifesto">
     <div class="wrap manifesto-grid">
@@ -410,6 +450,7 @@
         <div class="row"><b>Serving size</b><span>1 carton</span></div>
         <div class="row thick"><b>Total supply</b><span class="count" data-to="1000000000">1,000,000,000</span></div>
         <div class="row"><b>Launch</b><span class="ok">Fair launch · pump.fun</span></div>
+        <div class="row"><b>Launch date</b><span class="ok">Dec 10 · 18:00 CET</span></div>
         <div class="row"><b>Presale</b><span class="ok">0g</span></div>
         <div class="row"><b>Mint authority</b><span class="ok">Revoked</span></div>
         <div class="row"><b>Freeze authority</b><span class="ok">None</span></div>
@@ -434,6 +475,15 @@
         <div class="step reveal tilt" style="transition-delay:.12s"><h3>Get SOL</h3><p>Buy SOL on an exchange and send it to your wallet.</p></div>
         <div class="step reveal tilt" style="transition-delay:.24s"><h3>Swap for $RJUICE</h3><p>At launch, open the official link from this site or our X, or paste the contract address in pump.fun or your wallet.</p></div>
         <div class="step reveal tilt" style="transition-delay:.36s"><h3>Stay thirsty</h3><p>Join the Telegram, make memes, and never put in more than you can afford to lose.</p></div>
+      </div>
+      <div class="safety reveal">
+        <h3>⚠️ Don't get squeezed</h3>
+        <ul>
+          <li><b>Nobody from RichJuice will DM you first.</b> Anyone who does is a scammer.</li>
+          <li><b>No presale. No whitelist. No "early access".</b> Everyone buys at launch, on pump.fun.</li>
+          <li><b>Fake copies will appear.</b> Only trust the contract address on this site and on @richjuicecoin.</li>
+          <li><b>Never share your recovery phrase.</b> No real website or person will ever ask for it.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -558,6 +608,42 @@
       buy.rel = "noopener";
       buy.removeAttribute("aria-disabled");
     }
+
+    // Tráiler: se reproduce solo cuando está a la vista (y no con "reducir movimiento").
+    const tv = document.getElementById("trailer-video");
+    if (tv && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { tv.play().catch(() => {}); } else { tv.pause(); } });
+      }, { threshold: 0.5 }).observe(tv);
+    }
+
+    // Cuenta atrás del lanzamiento: jueves 10 dic 2026, 18:00 España = 17:00 UTC.
+    const LAUNCH = Date.UTC(2026, 11, 10, 17, 0, 0);
+    const cd = document.getElementById("countdown");
+    const els = { d: "cd-d", h: "cd-h", m: "cd-m", s: "cd-s" };
+    for (const k in els) els[k] = document.getElementById(els[k]);
+    try {
+      const local = new Date(LAUNCH).toLocaleString(undefined, { weekday: "long", hour: "2-digit", minute: "2-digit" });
+      document.getElementById("cd-local").textContent = "Your time: " + local;
+    } catch (e) {}
+    const pad = (n) => String(n).padStart(2, "0");
+    const set = (el, v) => { if (el.textContent !== v) { el.textContent = v; el.classList.remove("cd-tick"); void el.offsetWidth; el.classList.add("cd-tick"); } };
+    const tickCd = () => {
+      const left = LAUNCH - Date.now();
+      if (left <= 0) {
+        cd.innerHTML = PUMP_URL
+          ? '<div class="cd-live">🧃 We\'re live.</div><a class="btn btn-primary" style="margin-top:14px" href="' + PUMP_URL + '" target="_blank" rel="noopener">Buy $RJUICE on pump.fun</a>'
+          : '<div class="cd-live">🧃 We\'re live.</div><div class="cd-local">Only trust the CA posted by @richjuicecoin on X.</div>';
+        return false;
+      }
+      const s = Math.floor(left / 1000);
+      set(els.d, pad(Math.floor(s / 86400)));
+      set(els.h, pad(Math.floor(s % 86400 / 3600)));
+      set(els.m, pad(Math.floor(s % 3600 / 60)));
+      set(els.s, pad(s % 60));
+      return true;
+    };
+    if (tickCd()) { const t = setInterval(() => { if (!tickCd()) clearInterval(t); }, 1000); }
   </script>
 </body>
 </html>
