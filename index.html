@@ -433,7 +433,7 @@
         <div class="grad-bar"><div class="grad-fill" id="grad-fill"></div></div>
         <div class="grad-note" id="grad-note">When the bonding curve hits 100%, $RJUICE graduates from pump.fun to PumpSwap.</div>
       </div>
-      <p class="live-note">We're early, and we show it. No fake numbers, no hidden charts. Data from DexScreener, updated every 30 seconds.</p>
+      <p class="live-note">We're early, and we show it. No fake numbers, no hidden charts. Data from DexScreener or GeckoTerminal, updated every 30 seconds.</p>
       <div class="chart-frame reveal">
         <iframe id="chart" title="RJUICE live chart" loading="lazy" src="about:blank"></iframe>
       </div>
@@ -698,32 +698,44 @@
       const k = 30 * 1.073e9, vTok = Math.sqrt(k / priceSol);
       return Math.max(0, Math.min(100, (1.073e9 - vTok) / 7.931e8 * 100));
     };
+    // Datos en vivo: DexScreener y, si no responde o no tiene la moneda, GeckoTerminal.
+    async function fromDex() {
+      const r = await fetch("https://api.dexscreener.com/tokens/v1/solana/" + CONTRACT_ADDRESS, { cache: "no-store" });
+      const pairs = await r.json();
+      if (!Array.isArray(pairs) || !pairs.length) throw new Error("dex empty");
+      const p = pairs.sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0];
+      return { mc: p.marketCap || p.fdv || 0, price: Number(p.priceUsd), priceSol: Number(p.priceNative), vol: p.volume?.h24 || 0,
+               chg: p.priceChange?.h24 ?? 0, pump: p.dexId === "pumpfun", pair: p.pairAddress,
+               chart: "https://dexscreener.com/solana/" + p.pairAddress + "?embed=1&theme=dark&trades=0&info=0" };
+    }
+    async function fromGecko() {
+      const r = await fetch("https://api.geckoterminal.com/api/v2/networks/solana/tokens/" + CONTRACT_ADDRESS + "/pools", { cache: "no-store" });
+      const d = (await r.json()).data;
+      if (!Array.isArray(d) || !d.length) throw new Error("gecko empty");
+      const p = d.sort((a, b) => Number(b.attributes.reserve_in_usd || 0) - Number(a.attributes.reserve_in_usd || 0))[0];
+      const a = p.attributes, pool = a.address;
+      return { mc: Number(a.market_cap_usd || a.fdv_usd || 0), price: Number(a.base_token_price_usd), priceSol: Number(a.base_token_price_native_currency),
+               vol: Number(a.volume_usd?.h24 || 0), chg: Number(a.price_change_percentage?.h24 || 0),
+               pump: p.relationships?.dex?.data?.id === "pump-fun", pair: pool,
+               chart: "https://www.geckoterminal.com/solana/pools/" + pool + "?embed=1&info=0&swaps=0&light_chart=0" };
+    }
     let chartSet = false;
     async function loadStats() {
-      try {
-        const r = await fetch("https://api.dexscreener.com/tokens/v1/solana/" + CONTRACT_ADDRESS, { cache: "no-store" });
-        const pairs = await r.json();
-        if (!Array.isArray(pairs) || !pairs.length) throw new Error("no data");
-        const pair = pairs.sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0];
-        const mc = pair.marketCap || pair.fdv || 0, chg = pair.priceChange?.h24 ?? 0;
-        document.getElementById("st-mc").textContent = fmtUsd(mc);
-        document.getElementById("st-price").textContent = fmtPrice(Number(pair.priceUsd));
-        document.getElementById("st-vol").textContent = fmtUsd(pair.volume?.h24 || 0);
-        const c = document.getElementById("st-chg");
-        c.textContent = (chg > 0 ? "+" : "") + chg.toFixed(1) + "%";
-        c.className = "v " + (chg >= 0 ? "up" : "down");
-        const pct = pair.dexId === "pumpfun" ? gradPct(Number(pair.priceNative)) : 100;
-        document.getElementById("grad-pct").textContent = pct >= 100 ? "Graduated 🎓" : pct.toFixed(1) + "%";
-        document.getElementById("grad-fill").style.width = pct + "%";
-        if (pct >= 100) document.getElementById("grad-note").textContent = "$RJUICE graduated from pump.fun. Juice City is officially open.";
-        document.getElementById("live-updated").textContent = "Live · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        if (!chartSet && pair.pairAddress) {
-          document.getElementById("chart").src = "https://dexscreener.com/solana/" + pair.pairAddress + "?embed=1&theme=dark&trades=0&info=0";
-          chartSet = true;
-        }
-      } catch (e) {
-        document.getElementById("live-updated").textContent = "Live data unavailable right now";
-      }
+      let s = null;
+      for (const src of [fromDex, fromGecko]) { try { s = await src(); break; } catch (e) {} }
+      if (!s) { document.getElementById("live-updated").textContent = "Live data unavailable right now"; return; }
+      document.getElementById("st-mc").textContent = fmtUsd(s.mc);
+      document.getElementById("st-price").textContent = fmtPrice(s.price);
+      document.getElementById("st-vol").textContent = fmtUsd(s.vol);
+      const c = document.getElementById("st-chg");
+      c.textContent = (s.chg > 0 ? "+" : "") + s.chg.toFixed(1) + "%";
+      c.className = "v " + (s.chg >= 0 ? "up" : "down");
+      const pct = s.pump ? gradPct(s.priceSol) : 100;
+      document.getElementById("grad-pct").textContent = pct >= 100 ? "Graduated 🎓" : pct.toFixed(1) + "%";
+      document.getElementById("grad-fill").style.width = pct + "%";
+      if (pct >= 100) document.getElementById("grad-note").textContent = "$RJUICE graduated from pump.fun. Juice City is officially open.";
+      document.getElementById("live-updated").textContent = "Live · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      if (!chartSet && s.chart) { document.getElementById("chart").src = s.chart; chartSet = true; }
     }
     loadStats();
     setInterval(loadStats, 30000);
